@@ -259,6 +259,7 @@
       var el = e.target;
       var target = +el.dataset.target;
       var suffix = el.dataset.suffix || '';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target + suffix; counterObs.unobserve(el); return; }
       var current = 0;
       var step = Math.max(1, Math.ceil(target / 50));
       var interval = setInterval(function() {
@@ -280,6 +281,9 @@
   var wordIdx = 0, charIdx = 0, deleting = false;
 
   function typeLoop() {
+    if (!typedEl) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { typedEl.textContent = words[0]; return; }
+    if (document.hidden) { setTimeout(typeLoop, 1000); return; }
     var word = words[wordIdx];
     if (!deleting) {
       charIdx++;
@@ -301,7 +305,7 @@
       setTimeout(typeLoop, 40);
     }
   }
-  setTimeout(typeLoop, 1200);
+  if (typedEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(typeLoop, 1200);
 
   /* ==========================================================
      PRODUCT TABS
