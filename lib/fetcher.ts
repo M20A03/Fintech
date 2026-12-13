@@ -60,9 +60,11 @@ export async function fetcher<T = unknown>(
     restOptions.body = JSON.stringify(restOptions.body);
   }
 
+  const method = (restOptions.method || 'GET').toUpperCase();
+  const retryLimit = ['GET', 'HEAD', 'OPTIONS'].includes(method) || idempotent ? retries : 0;
   let attempt = 0;
 
-  while (attempt <= retries) {
+  while (attempt <= retryLimit) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -105,6 +107,7 @@ export async function fetcher<T = unknown>(
         throw new ApiError(message, response.status, errorData.code, errorData);
       }
 
+      if (response.status === 204) return undefined as T;
       return (await response.json()) as T;
     } catch (err: unknown) {
       clearTimeout(timeoutId);
@@ -113,7 +116,7 @@ export async function fetcher<T = unknown>(
       const isAbort = (err as Error)?.name === 'AbortError';
       const isNetworkOr5xx = err instanceof ApiError ? err.status >= 500 : true;
 
-      if (attempt > retries || (!isNetworkOr5xx && !isAbort)) {
+      if (attempt > retryLimit || (!isNetworkOr5xx && !isAbort)) {
         const finalMessage = isAbort
           ? 'Network request timed out. Please check your connection.'
           : (err as Error).message || 'An unexpected error occurred.';
