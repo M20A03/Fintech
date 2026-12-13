@@ -1499,3 +1499,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   .preloader-logo, .pl-spark { animation: none !important; }
   .scroll-progress, .navbar, .btn { transition: none !important; }
 }
+
+/* Enterprise motion: precise entry, directional navigation and scroll-linked headings. */
+@media(prefers-reduced-motion:no-preference){
+ .hero-text h1{animation:fin-heading .8s cubic-bezier(.2,.75,.25,1) both}
+ @keyframes fin-heading{from{opacity:.55;translate:0 15px;clip-path:inset(0 0 12% 0)}to{opacity:1;translate:0 0;clip-path:inset(0)}}
+ @media(hover:hover) and (pointer:fine){.nav-link{background-image:linear-gradient(var(--accent),var(--accent));background-size:0 1px;background-position:50% 90%;background-repeat:no-repeat;transition:background-size .25s,color .2s}.nav-link:hover,.nav-link:focus-visible{background-size:65% 1px}.btn:not(:disabled):active{scale:.98}}
+ @supports(animation-timeline:view()){.section-header h2{animation:fin-heading linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+}
