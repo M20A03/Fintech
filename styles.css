@@ -1507,3 +1507,12 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
  @media(hover:hover) and (pointer:fine){.nav-link{background-image:linear-gradient(var(--accent),var(--accent));background-size:0 1px;background-position:50% 90%;background-repeat:no-repeat;transition:background-size .25s,color .2s}.nav-link:hover,.nav-link:focus-visible{background-size:65% 1px}.btn:not(:disabled):active{scale:.98}}
  @supports(animation-timeline:view()){.section-header h2{animation:fin-heading linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
 }
+
+/* Modern financial-services editorial direction. */
+.hero-mesh .mesh-orb{animation:none;will-change:auto;opacity:.13}
+.hero h1{font-size:clamp(2.65rem,5.6vw,5.4rem);font-weight:650;letter-spacing:-.05em;line-height:1.04;text-wrap:balance}
+.hero-tag{border:0;border-radius:0;background:transparent;padding-inline:0;letter-spacing:.15em}
+.hero-text p{line-height:1.75;max-width:52ch}
+.section-header h2{font-size:clamp(1.9rem,3.8vw,3.4rem);letter-spacing:-.04em;line-height:1.1}
+.service-card{border-radius:8px;box-shadow:none}
+.btn-primary,.btn-outline{border-radius:6px;box-shadow:none}
